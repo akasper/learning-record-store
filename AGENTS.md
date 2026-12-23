@@ -13,9 +13,14 @@ When the workspace is this repository, Cursor loads skills from `.cursor/skills/
 |-------|----------|
 | `add-xapi-events-to-microsim` | Instrumenting `docs/sims/` or quizzes with xAPI via `docs/js/lrs-*.js` |
 | `lrs-backend-dev` | `src/lrs/`, `make up` / `make test`, Docker Compose, Neo4j seeding |
+| `lrs-learning-graph-mcp` | Using the **lrs-learning-graph** MCP tools (Grok Bot plugin) |
 
 Do not start or kill `mkdocs serve` (Dan runs it). For static preview use `python3 -m
 http.server` under `docs/` or project launch configs documented in `TODO.md`.
+
+**Grok Bot:** enable the plugin from `.cursor-plugin/plugin.json` (skills path +
+`.mcp.json` stdio server). File-graph tools need no backend; Neo4j tools need a seeded
+graph per `docs/demo/graph-queries.md`.
 
 
 ## Codex skills

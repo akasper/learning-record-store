@@ -24,6 +24,13 @@ Open this repository in [Cursor](https://cursor.com). Agent skills under
 
 See [AGENTS.md](AGENTS.md) for workflow split between textbook docs and backend code.
 
+## Grok Bot plugin
+
+Install or symlink this repo as a Cursor plugin (manifest at
+[`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json)). It reuses the same
+[`.cursor/skills/`](.cursor/skills/) directory and starts the read-only
+**lrs-learning-graph** MCP server via [`.mcp.json`](.mcp.json) (`uv run lrs-graph-mcp`).
+
 ## Acknowledgements
 
 - Built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).

@@ -1,0 +1,14 @@
+{
+  "name": "learning-record-store",
+  "displayName": "Learning Record Store",
+  "description": "Cursor/Grok Bot skills for this LRS textbook and backend, plus a read-only MCP server for the committed learning graph and optional Neo4j analytics.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dan McCreary",
+    "url": "https://github.com/dmccreary"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": ["lrs", "xapi", "learning-graph", "mcp", "agent-skills"],
+  "skills": "./.cursor/skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,1 @@
+"""Read-only learning-graph MCP server (committed CSV/JSON + optional Neo4j)."""

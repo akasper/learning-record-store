@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lrs-learning-graph": {
+      "command": "uv",
+      "args": ["run", "lrs-graph-mcp"]
+    }
+  }
+}

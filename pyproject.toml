@@ -26,6 +26,7 @@ dependencies = [
     # Not in the 3.12 stdlib.
     "uuid6>=2024.7",
     "httpx>=0.28",
+    "mcp>=1.6,<2",
 ]
 
 # ADR-005: one image, many roles. The role is an argument, not a build.
@@ -33,6 +34,7 @@ dependencies = [
 # assumed throughout lrs-design-v1.md §8 but written down nowhere in it.
 [project.scripts]
 lrs = "lrs.cli:app"
+lrs-graph-mcp = "lrs.graph_mcp.server:main"
 
 [dependency-groups]
 dev = [
