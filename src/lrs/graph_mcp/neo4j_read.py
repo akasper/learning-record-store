@@ -63,6 +63,34 @@ def class_struggling_concepts(
     )
 
 
+def list_textbooks() -> list[dict[str, Any]]:
+    return _read(
+        """
+        MATCH (t:Textbook)
+        RETURN t.textbook_id AS textbook_id, t.title AS title
+        ORDER BY t.textbook_id
+        """
+    )
+
+
+def resolve_textbook_id(textbook_id: str | None) -> str:
+    """Pick a textbook for demo queries when the caller omits one."""
+    if textbook_id and textbook_id.strip():
+        return textbook_id.strip()
+    try:
+        present = {row["textbook_id"] for row in list_textbooks()}
+    except Neo4jUnavailableError:
+        raise
+    for tid in ("tb-biology", "tb-xapi-course"):
+        if tid in present:
+            return tid
+    if present:
+        return sorted(present)[0]
+    raise Neo4jUnavailableError(
+        "No Textbook nodes in Neo4j. Run `uv run lrs seed --demo` after applying neo4j.cypher."
+    )
+
+
 def root_cause_frontier(
     textbook_id: str,
     *,

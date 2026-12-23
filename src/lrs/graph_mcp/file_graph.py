@@ -9,6 +9,8 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 
+from lrs.graph_mcp.paths import BOOK_CONCEPT_PREFIX, learning_graph_dir
+
 
 @dataclass(frozen=True)
 class Concept:
@@ -18,31 +20,14 @@ class Concept:
     namespaced_id: str
 
 
-def repo_root_from(start: Path | None = None) -> Path:
-    d = (start or Path.cwd()).resolve()
-    while d != d.parent:
-        if (d / "mkdocs.yml").is_file() and (d / "docs" / "learning-graph").is_dir():
-            return d
-        d = d.parent
-    raise FileNotFoundError(
-        "learning-record-store root (mkdocs.yml + docs/learning-graph) not found"
-    )
-
-
 def default_graph_dir() -> Path:
-    return repo_root_from() / "docs" / "learning-graph"
-
-
-def _concept_prefix(repo: Path) -> str:
-    slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", repo.name.lower())).strip("-")
-    return slug or "book"
+    return learning_graph_dir()
 
 
 class FileLearningGraph:
     def __init__(self, graph_dir: Path, *, concept_prefix: str | None = None) -> None:
         self.graph_dir = graph_dir.resolve()
-        prefix = concept_prefix or _concept_prefix(repo_root_from(graph_dir))
-        self.prefix = prefix
+        self.prefix = concept_prefix or BOOK_CONCEPT_PREFIX
         self._concepts: dict[int, Concept] = {}
         self._deps: dict[int, list[int]] = defaultdict(list)
         self._dependents: dict[int, list[int]] = defaultdict(list)
@@ -85,7 +70,7 @@ class FileLearningGraph:
         ref = ref.strip()
         m = re.fullmatch(r"(?P<prefix>[\w-]+)-(?P<id>\d+)", ref)
         if m:
-            if m.group("prefix") == self.prefix:
+            if m.group("prefix") in (self.prefix, BOOK_CONCEPT_PREFIX):
                 return self.concept_by_id(int(m.group("id")))
             return None
         if ref.isdigit():

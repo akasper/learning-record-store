@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 
+from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
+import lrs.config as lrs_config
 from lrs.graph_mcp import file_graph, neo4j_read
+from lrs.graph_mcp.paths import repo_dotenv_path
 
 mcp = FastMCP(
     "lrs-learning-graph",
@@ -96,27 +99,49 @@ def neo4j_class_mastery_struggles(instructor_key: str = "inst-0001", limit: int 
 
 
 @mcp.tool()
+def neo4j_list_textbooks() -> str:
+    """Read-only: textbook_id and title for each seeded Textbook node (requires Neo4j + seed)."""
+    try:
+        rows = neo4j_read.list_textbooks()
+    except neo4j_read.Neo4jUnavailableError as exc:
+        return json.dumps({"error": str(exc)})
+    return json.dumps({"textbooks": rows}, indent=2)
+
+
+@mcp.tool()
 def neo4j_root_cause_prerequisites(
-    textbook_id: str = "tb-learning-record-store",
+    textbook_id: str = "",
     mastery_threshold: float = 0.35,
     limit: int = 8,
 ) -> str:
-    """Read-only: prerequisite frontier / root-cause concepts (graph-queries.md §4)."""
+    """Read-only: prerequisite frontier / root-cause concepts (graph-queries.md §4).
+
+    Omit textbook_id to use the first demo-seed book present (tb-biology or tb-xapi-course).
+    """
     try:
+        tid = neo4j_read.resolve_textbook_id(textbook_id or None)
         rows = neo4j_read.root_cause_frontier(
-            textbook_id,
+            tid,
             mastery_threshold=mastery_threshold,
             limit=limit,
         )
     except neo4j_read.Neo4jUnavailableError as exc:
         return json.dumps({"error": str(exc)})
     return json.dumps(
-        {"textbook_id": textbook_id, "threshold": mastery_threshold, "root_causes": rows},
+        {"textbook_id": tid, "threshold": mastery_threshold, "root_causes": rows},
         indent=2,
     )
 
 
+def _load_repository_dotenv() -> None:
+    env_file = repo_dotenv_path()
+    if env_file.is_file():
+        load_dotenv(env_file, override=False)
+        lrs_config._settings = None  # noqa: SLF001 — refresh Settings with repo .env
+
+
 def main() -> None:
+    _load_repository_dotenv()
     mcp.run()
 
 

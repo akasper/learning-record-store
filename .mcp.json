@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "lrs-learning-graph": {
-      "command": "uv",
-      "args": ["run", "lrs-graph-mcp"]
+      "command": "bash",
+      "args": ["${CURSOR_PLUGIN_ROOT}/scripts/run-lrs-graph-mcp.sh"]
     }
   }
 }

@@ -30,7 +30,8 @@ Connection uses existing env: `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` (from 
 |------|---------|
 | `neo4j_graph_summary` | Label counts (graph-queries §1) |
 | `neo4j_class_mastery_struggles` | Low class averages (§3); default `inst-0001` |
-| `neo4j_root_cause_prerequisites` | Prerequisite frontier (§4); default `tb-learning-record-store` |
+| `neo4j_list_textbooks` | Seeded `textbook_id` values (use before scoped analytics) |
+| `neo4j_root_cause_prerequisites` | Prerequisite frontier (§4); omit `textbook_id` for demo seed (`tb-biology` / `tb-xapi-course`) |
 
 If Neo4j is down, these return a JSON `error` string. File tools still work.
 
