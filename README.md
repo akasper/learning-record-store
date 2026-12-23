@@ -11,7 +11,18 @@ An intelligent textbook and implementation project for Learning Record Stores, c
 ## Docs
 
 - Live site: <https://dmccreary.github.io/learning-record-store/>
-- Documentation source: [docs/](/Users/dan/Documents/ws/learning-record-store/docs)
+- Documentation source: [docs/](docs/)
+
+## Cursor
+
+Open this repository in [Cursor](https://cursor.com). Agent skills under
+[`.cursor/skills/`](.cursor/skills/) load automatically:
+
+- **add-xapi-events-to-microsim** — wire MicroSims and quizzes to the shared xAPI runtime in
+  `docs/js/` and keep statements within `docs/specs/`.
+- **lrs-backend-dev** — run the Docker stack, seed Neo4j, tests, and specs for `src/lrs/`.
+
+See [AGENTS.md](AGENTS.md) for workflow split between textbook docs and backend code.
 
 ## Acknowledgements
 

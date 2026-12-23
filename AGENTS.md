@@ -5,6 +5,19 @@ summaries in Neo4j. Specs in `docs/specs/` are authoritative — `lrs-spec-v1.md
 the graph data model) and `lrs-design-v1.md` (§6.3 is the Neo4j DDL). Python is managed
 with `uv`; `ruff` and strict `mypy` both gate.
 
+## Cursor agent skills (in this repo)
+
+When the workspace is this repository, Cursor loads skills from `.cursor/skills/`:
+
+| Skill | Use when |
+|-------|----------|
+| `add-xapi-events-to-microsim` | Instrumenting `docs/sims/` or quizzes with xAPI via `docs/js/lrs-*.js` |
+| `lrs-backend-dev` | `src/lrs/`, `make up` / `make test`, Docker Compose, Neo4j seeding |
+
+Do not start or kill `mkdocs serve` (Dan runs it). For static preview use `python3 -m
+http.server` under `docs/` or project launch configs documented in `TODO.md`.
+
+
 ## Codex skills
 
 Two separate workflows live in this repo — reach for the skill set that matches what's

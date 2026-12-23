@@ -1,0 +1,5 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Adapted from Dan McCreary's ibook-skills add-xapi-events-to-microsim skill for use
+inside the learning-record-store repository.
